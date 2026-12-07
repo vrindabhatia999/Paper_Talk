@@ -16,7 +16,8 @@ from illustrate import ART, COMMONS_IMAGES
 from paperlecture import answer_from_paper, make_comparison, make_lecture
 
 app = FastAPI(title="PaperTalk")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
+cors_origins = [origin.strip() for origin in os.getenv("CORS_ORIGINS", "*").split(",") if origin.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=cors_origins, allow_methods=["*"], allow_headers=["*"])
 UP = Path(os.getenv("UPLOAD_DIR", "uploads")); UP.mkdir(parents=True, exist_ok=True)
 JOBS: dict[str, dict] = {}  # MVP only: move to Postgres/Redis + a real worker queue
 JOB_SOURCES: dict[str, list[dict]] = {}

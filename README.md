@@ -1,3 +1,13 @@
+---
+title: PaperTalk Backend
+emoji: 📄
+colorFrom: indigo
+colorTo: blue
+sdk: gradio
+python_version: "3.12"
+app_file: app.py
+---
+
 # PaperTalk
 
 PaperTalk turns a research paper into a chaptered, cited lecture. Upload a PDF or paste an arXiv link, choose a lecture length, and follow the explanation alongside the original paper. The presentation view adds visual summaries, claim-to-evidence links, and paper-grounded questions.
