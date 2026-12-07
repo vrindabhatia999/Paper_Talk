@@ -1,0 +1,9 @@
+pymupdf
+openai
+requests
+fastapi
+uvicorn
+python-multipart
+# optional (only if using ROLE_MODEL):
+# transformers
+# torch

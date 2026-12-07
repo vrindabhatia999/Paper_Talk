@@ -1,0 +1,13 @@
+.git
+.DS_Store
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+backend/.cache
+backend/uploads
+backend/out
+backend/role_model
+backend/*.pdf
+frontend/.env*
+backend/.env*
