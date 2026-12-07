@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Presenter from "./Presenter";
 import Loader from "./Loader";
 
-const API = import.meta.env.VITE_API_BASE ?? "http://localhost:8000/api";
+const API = import.meta.env.VITE_API_BASE ?? "https://vrindabhatia999-paprt-talk.hf.space/api";
 type Verdict = "supported" | "partial" | "unsupported" | "story";
 type Seg = {
   headline?: string;
