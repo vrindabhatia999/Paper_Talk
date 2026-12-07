@@ -12,10 +12,11 @@ from fastapi import BackgroundTasks, FastAPI, File, HTTPException, Query, Upload
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
+import gradio as gr
 from illustrate import ART, COMMONS_IMAGES
 from paperlecture import answer_from_paper, make_comparison, make_lecture
 
-app = FastAPI(title="PaperTalk")
+app = gr.Server(title="PaperTalk")
 cors_origins = [origin.strip() for origin in os.getenv("CORS_ORIGINS", "*").split(",") if origin.strip()]
 app.add_middleware(CORSMiddleware, allow_origins=cors_origins, allow_methods=["*"], allow_headers=["*"])
 UP = Path(os.getenv("UPLOAD_DIR", "uploads")); UP.mkdir(parents=True, exist_ok=True)

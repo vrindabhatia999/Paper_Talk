@@ -4,3 +4,4 @@ requests
 fastapi
 uvicorn
 python-multipart
+gradio==6.33.0

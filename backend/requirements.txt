@@ -4,6 +4,7 @@ requests
 fastapi
 uvicorn
 python-multipart
+gradio==6.33.0
 # optional (only if using ROLE_MODEL):
 # transformers
 # torch
