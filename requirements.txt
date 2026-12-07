@@ -1,1 +1,6 @@
--r backend/requirements.txt
+pymupdf
+openai
+requests
+fastapi
+uvicorn
+python-multipart
