@@ -266,3 +266,7 @@ if FRONTEND_DIST.exists():
         if candidate.is_relative_to(FRONTEND_DIST.resolve()) and candidate.is_file():
             return FileResponse(candidate)
         return FileResponse(FRONTEND_DIST / "index.html")
+else:
+    @app.get("/", include_in_schema=False)
+    def api_home():
+        return {"service": "PaperTalk API", "status": "ok"}
