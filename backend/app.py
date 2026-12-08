@@ -111,12 +111,6 @@ async def create_comparison(bg: BackgroundTasks, files: list[UploadFile] = File(
     bg.add_task(run, job, make_comparison(paths))
     return {"id": job}
 
-@app.get("/api/lectures/{job}")
-def get_job(job: str):
-    if job not in JOBS:
-        raise HTTPException(404)
-    return JOBS[job]
-
 class QuestionIn(BaseModel):
     question: str
 
@@ -205,6 +199,12 @@ def create_from_url(bg: BackgroundTasks, body: UrlIn):
         JOBS[job] = {"status": "running", "progress": pct, "message": msg}
     bg.add_task(run, job, make_lecture(str(UP / f"{job}.pdf"), body.minutes, on_progress=cb))
     return {"id": job, "source": pdf_url}
+
+@app.get("/api/lectures/{job}")
+def get_job(job: str):
+    if job not in JOBS:
+        raise HTTPException(404)
+    return JOBS[job]
 
 @app.get("/api/art/{name}")
 def art(name: str):
