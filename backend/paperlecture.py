@@ -12,7 +12,7 @@ from illustrate import add_art
 from parse import parse_grobid
 from roles import heading_plan, tag_roles
 
-MODEL = os.getenv("LLM_MODEL", "gemini-2.5-flash-lite")
+MODEL = os.getenv("LLM_MODEL", "gemini-3.5-flash-lite")
 LLM_REQUEST_TIMEOUT = float(os.getenv("LLM_REQUEST_TIMEOUT", "30"))
 client = AsyncOpenAI(base_url=os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"),
                      api_key=os.getenv("LLM_API_KEY", "ollama"), timeout=LLM_REQUEST_TIMEOUT, max_retries=0)
@@ -27,7 +27,7 @@ async def pace():
         _last[0] = time.monotonic()
 
 REASONING = os.getenv("LLM_REASONING")  # optional: low | medium | high
-FALLBACK = os.getenv("LLM_FALLBACK_MODEL", "gemini-2.5-flash")  # used after repeated overload errors; set empty to disable
+FALLBACK = os.getenv("LLM_FALLBACK_MODEL", "")  # optional fallback; disabled by default to keep model choice predictable
 sem = asyncio.Semaphore(int(os.getenv("CONCURRENCY", "2")))  # free tiers: keep low
 CACHE, OUT = Path(".cache"), Path("out")
 CACHE.mkdir(exist_ok=True); OUT.mkdir(exist_ok=True)

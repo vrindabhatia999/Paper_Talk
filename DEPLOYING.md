@@ -6,7 +6,7 @@ PaperTalk can run as one Docker web service: FastAPI serves the built React app 
 
 1. Push this project to a GitHub repository.
 2. In Render, create a Blueprint from that repository and apply `render.yaml`.
-3. Set `LLM_API_KEY` in the service environment. The current defaults use Google's OpenAI-compatible Gemini endpoint and `gemini-2.5-flash-lite`. Set `LLM_BASE_URL` and `LLM_MODEL` if using a different compatible provider.
+3. Set `LLM_API_KEY` in the service environment. The current defaults use Google's OpenAI-compatible Gemini endpoint and `gemini-3.5-flash-lite`. Set `LLM_BASE_URL` and `LLM_MODEL` if using a different compatible provider.
 4. Wait for the service to build, then open its `onrender.com` URL. `/healthz` should return `{"status":"ok"}`.
 
 ## Important launch limits
